@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oliver's 50 Yard Challenge — Free Lawn Mowing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   THEME
+   ============================================================ */
+:root{
+  --paper:#f6f1e3;
+  --paper-2:#fffaf0;
+  --ink:#1d2a1c;
+  --ink-soft:#46553f;
+  --grass:#2f7a3f;
+  --grass-deep:#1f5a2c;
+  --grass-bright:#4eaf5e;
+  --sun:#e9a93c;
+  --line:#d8cfb6;
+  --booked:#b8b09a;
+  --shadow:0 10px 30px rgba(31,90,44,.14);
+  --radius:18px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Schibsted Grotesk',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(78,175,94,.18), transparent 60%),
+    radial-gradient(900px 400px at -10% 10%, rgba(233,169,60,.12), transparent 55%),
+    var(--paper);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 80px;}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header{padding:40px 0 14px;text-align:center;}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--grass-deep);background:rgba(78,175,94,.16);
+  border:1px solid rgba(47,122,63,.25);
+  padding:7px 14px;border-radius:999px;
+}
+h1{
+  font-family:'Fraunces',serif;font-weight:900;
+  font-size:clamp(38px,11vw,60px);line-height:.98;
+  margin:18px 0 6px;letter-spacing:-.02em;
+  color:var(--grass-deep);
+}
+h1 em{font-style:italic;color:var(--sun);font-weight:500;}
+.tagline{font-size:18px;color:var(--ink-soft);max-width:460px;margin:0 auto;}
+
+/* ============================================================
+   CARDS / SECTIONS
+   ============================================================ */
+.card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:24px;margin-top:22px;
+}
+h2{
+  font-family:'Fraunces',serif;font-weight:600;font-size:24px;
+  margin:0 0 14px;color:var(--ink);letter-spacing:-.01em;
+}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--grass);margin:0 0 4px;}
+
+/* how it works */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;}
+.steps li{
+  counter-increment:s;position:relative;padding:10px 0 10px 46px;
+  border-bottom:1px dashed var(--line);font-size:15.5px;color:var(--ink-soft);
+}
+.steps li:last-child{border-bottom:none;}
+.steps li::before{
+  content:counter(s);position:absolute;left:0;top:9px;
+  width:30px;height:30px;display:grid;place-items:center;
+  background:var(--grass);color:#fff;border-radius:50%;
+  font-family:'Fraunces',serif;font-weight:700;font-size:15px;
+}
+.steps strong{color:var(--ink);font-weight:600;}
+
+/* slots */
+.slot-grid{display:grid;gap:12px;}
+.slot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;text-align:left;cursor:pointer;
+  background:var(--paper);border:1.5px solid var(--line);
+  border-radius:14px;padding:15px 16px;font:inherit;color:var(--ink);
+  transition:transform .12s ease,border-color .12s ease,background .12s ease;
+}
+.slot:hover{border-color:var(--grass-bright);transform:translateY(-2px);background:#fff;}
+.slot.selected{border-color:var(--grass);background:rgba(78,175,94,.12);box-shadow:0 0 0 3px rgba(78,175,94,.18);}
+.slot .day{font-family:'Fraunces',serif;font-weight:600;font-size:17px;}
+.slot .time{font-size:13.5px;color:var(--ink-soft);margin-top:2px;}
+.slot .pill{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--grass-deep);background:rgba(78,175,94,.18);padding:5px 10px;border-radius:999px;}
+.slot.taken{cursor:not-allowed;opacity:.6;background:repeating-linear-gradient(45deg,#efe9d8,#efe9d8 8px,#e7e0cd 8px,#e7e0cd 16px);border-style:dashed;}
+.slot.taken:hover{transform:none;border-color:var(--line);}
+.slot.taken .pill{color:#8a7f63;background:#ded6bf;}
+.slot.taken .day,.slot.taken .time{color:var(--booked);}
+
+/* form */
+.field{margin-bottom:14px;}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--ink);}
+label .req{color:var(--sun);}
+input,select,textarea{
+  width:100%;font:inherit;color:var(--ink);
+  background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+  padding:12px 14px;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--grass-bright);box-shadow:0 0 0 3px rgba(78,175,94,.18);}
+textarea{resize:vertical;min-height:72px;}
+.hint{font-size:12.5px;color:var(--ink-soft);margin:4px 0 0;}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media (max-width:480px){.row{grid-template-columns:1fr;}}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;cursor:pointer;font:inherit;font-weight:700;font-size:16px;
+  color:#fff;background:var(--grass);border:none;border-radius:14px;
+  padding:15px;box-shadow:0 6px 16px rgba(31,90,44,.28);
+  transition:transform .12s ease,background .12s ease;
+}
+.btn:hover{background:var(--grass-deep);transform:translateY(-2px);}
+.btn:disabled{background:var(--booked);box-shadow:none;cursor:not-allowed;transform:none;}
+.btn.ghost{background:transparent;color:var(--grass-deep);border:1.5px solid var(--grass);box-shadow:none;}
+.btn.ghost:hover{background:rgba(78,175,94,.12);}
+
+#bookingSection,#confirmSection{display:none;}
+.selected-banner{
+  font-size:14px;background:rgba(233,169,60,.16);border:1px solid rgba(233,169,60,.4);
+  border-radius:12px;padding:10px 14px;margin-bottom:18px;color:#7a5a1d;font-weight:600;
+}
+.error{color:#b4341f;font-size:13px;margin-top:6px;display:none;}
+
+/* confirm */
+.confirm-icon{font-size:42px;text-align:center;}
+.details{
+  background:var(--paper);border:1px dashed var(--line);border-radius:12px;
+  padding:14px 16px;font-size:14px;white-space:pre-wrap;color:var(--ink-soft);margin:14px 0;
+}
+.btn-stack{display:grid;gap:10px;}
+
+footer{text-align:center;margin-top:36px;font-size:13px;color:var(--ink-soft);}
+footer a{color:var(--grass-deep);font-weight:600;}
+.mower{font-size:15px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge">🌱 The 50 Yard Challenge</span>
+    <h1>Oliver mows<br><em>your lawn — free</em></h1>
+    <p class="tagline">A neighborhood kid on a mission to mow 50 lawns at no cost for seniors, veterans, single parents, and anyone who could use a hand.</p>
+  </header>
+
+  <!-- HOW IT WORKS -->
+  <section class="card">
+    <p class="eyebrow">How it works</p>
+    <h2>Book a free mow in 3 steps</h2>
+    <ol class="steps">
+      <li><strong>Pick an open time slot</strong> below.</li>
+      <li><strong>Fill in your address &amp; details</strong> so Oliver knows where to go.</li>
+      <li><strong>Tap “Send Request.”</strong> It opens a pre-filled email — just hit send. Oliver confirms by reply.</li>
+    </ol>
+  </section>
+
+  <!-- SLOTS -->
+  <section class="card" id="slotsCard">
+    <p class="eyebrow">Step 1</p>
+    <h2>Available time slots</h2>
+    <div class="slot-grid" id="slotGrid"></div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section class="card" id="bookingSection">
+    <p class="eyebrow">Step 2</p>
+    <h2>Your details</h2>
+    <div class="selected-banner" id="selectedBanner"></div>
+
+    <div class="field">
+      <label>Your name <span class="req">*</span></label>
+      <input id="f-name" type="text" placeholder="First and last name" autocomplete="name" />
+    </div>
+
+    <div class="field">
+      <label>Street address <span class="req">*</span></label>
+      <input id="f-address" type="text" placeholder="123 Main St" autocomplete="street-address" />
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Town <span class="req">*</span></label>
+        <input id="f-town" type="text" placeholder="Manchester, NH" />
+      </div>
+      <div class="field">
+        <label>Phone <span class="req">*</span></label>
+        <input id="f-phone" type="tel" placeholder="(603) 555-1234" autocomplete="tel" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Who is this for?</label>
+      <select id="f-category">
+        <option value="">— Select (optional) —</option>
+        <option>Senior / Elderly</option>
+        <option>Person with a disability</option>
+        <option>Single parent</option>
+        <option>Veteran</option>
+        <option>Active-duty / deployed military</option>
+        <option>Other / Just need a hand</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Anything Oliver should know?</label>
+      <textarea id="f-notes" placeholder="Gate code, dog in yard, where the yard is, size of lawn, etc."></textarea>
+    </div>
+
+    <p class="error" id="formError">Please fill in your name, address, town, and phone.</p>
+    <button class="btn" id="submitBtn">✉️ Send Request</button>
+    <p class="hint">This opens your email app with everything filled in, addressed to Oliver. You just press send.</p>
+  </section>
+
+  <!-- CONFIRMATION -->
+  <section class="card" id="confirmSection">
+    <div class="confirm-icon">📬</div>
+    <h2 style="text-align:center;">Almost done — send your email!</h2>
+    <p style="text-align:center;color:var(--ink-soft);margin-top:-6px;">Your email app should have opened. If it didn't, copy the details below and email them to <strong id="confEmail"></strong>.</p>
+    <div class="details" id="confDetails"></div>
+    <div class="btn-stack">
+      <button class="btn" id="reopenBtn">Re-open the email</button>
+      <button class="btn ghost" id="copyBtn">📋 Copy details instead</button>
+      <button class="btn ghost" id="icsBtn">📅 Add this time to my calendar</button>
+      <button class="btn ghost" id="startOverBtn">Book a different slot</button>
+    </div>
+  </section>
+
+  <footer>
+    <p class="mower">🚜 Built with love for Oliver's challenge.</p>
+    <p>Questions? Email <a href="mailto:oliver50yards@gmail.com">oliver50yards@gmail.com</a></p>
+  </footer>
+
+</div>
+
+<script>
+/* ============================================================
+   CONFIG  —  THIS IS THE ONLY PART YOU EDIT
+   ============================================================ */
+const CONFIG = {
+  ownerEmail: "oliver50yards@gmail.com",
+
+  // How many weeks of upcoming slots to show
+  weeksToShow: 8,
+
+  // Days of the week that have a slot. 0=Sun 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat
+  days: [2, 4, 6],                 // Tuesday, Thursday, Saturday
+
+  // The time slot offered on each of those days
+  slot: { startLabel: "5:30 PM", endLabel: "6:15 PM", startTime: "17:30", endTime: "18:15" },
+
+  // 👇 AFTER YOU CONFIRM A BOOKING, ADD THAT DATE HERE TO CLOSE THE SLOT.
+  //    Format: "YYYY-MM-DD". Example shown below — delete it / add real ones.
+  booked: [
+    // "2026-06-03",
+    // "2026-06-07",
+  ],
+};
+
+/* ============================================================
+   ENGINE  —  no need to touch below here
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+let selected = null;            // { iso, label }
+let lastMailto = "";
+let lastDetails = "";
+
+function pad(n){ return String(n).padStart(2,"0"); }
+function isoLocal(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+
+function buildSlots(){
+  const out = [];
+  const today = new Date(); today.setHours(0,0,0,0);
+  const end = new Date(today); end.setDate(end.getDate() + CONFIG.weeksToShow*7);
+  for(let d = new Date(today); d <= end; d.setDate(d.getDate()+1)){
+    if(CONFIG.days.includes(d.getDay())){
+      const iso = isoLocal(d);
+      out.push({
+        iso,
+        label: d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}),
+        booked: CONFIG.booked.includes(iso),
+      });
+    }
+  }
+  return out;
+}
+
+function renderSlots(){
+  const grid = $("slotGrid");
+  const slots = buildSlots();
+  grid.innerHTML = "";
+  if(slots.length === 0){ grid.innerHTML = "<p>No upcoming slots — check back soon!</p>"; return; }
+  const timeStr = CONFIG.slot.startLabel + " – " + CONFIG.slot.endLabel;
+  slots.forEach(s=>{
+    const b = document.createElement("button");
+    b.className = "slot" + (s.booked ? " taken" : "");
+    b.innerHTML =
+      '<span><span class="day">'+s.label+'</span><br><span class="time">'+timeStr+'</span></span>'+
+      '<span class="pill">'+(s.booked ? "Booked" : "Open")+'</span>';
+    if(!s.booked){
+      b.addEventListener("click", ()=> selectSlot(s, b));
+    }
+    grid.appendChild(b);
+  });
+}
+
+function selectSlot(s, el){
+  selected = s;
+  document.querySelectorAll(".slot").forEach(x=>x.classList.remove("selected"));
+  el.classList.add("selected");
+  $("selectedBanner").textContent = "📍 " + s.label + " · " + CONFIG.slot.startLabel + "–" + CONFIG.slot.endLabel;
+  $("bookingSection").style.display = "block";
+  $("confirmSection").style.display = "none";
+  $("bookingSection").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function buildEmail(){
+  const name = $("f-name").value.trim();
+  const addr = $("f-address").value.trim();
+  const town = $("f-town").value.trim();
+  const phone = $("f-phone").value.trim();
+  const cat = $("f-category").value;
+  const notes = $("f-notes").value.trim();
+
+  const subject = "Lawn Request — " + selected.label + " " + CONFIG.slot.startLabel + " — " + name;
+  const bodyLines = [
+    "NEW LAWN MOWING REQUEST",
+    "------------------------------",
+    "Requested slot: " + selected.label + ", " + CONFIG.slot.startLabel + "–" + CONFIG.slot.endLabel,
+    "",
+    "Name:    " + name,
+    "Address: " + addr,
+    "Town:    " + town,
+    "Phone:   " + phone,
+    "For:     " + (cat || "(not specified)"),
+    "",
+    "Notes: " + (notes || "(none)"),
+    "------------------------------",
+    "Sent from Oliver's 50 Yard Challenge booking page.",
+  ];
+  const body = bodyLines.join("\n");
+  lastDetails = "Slot: " + selected.label + ", " + CONFIG.slot.startLabel + "–" + CONFIG.slot.endLabel +
+    "\nName: " + name + "\nAddress: " + addr + "\nTown: " + town +
+    "\nPhone: " + phone + "\nFor: " + (cat || "(not specified)") + "\nNotes: " + (notes || "(none)");
+  lastMailto = "mailto:" + encodeURIComponent(CONFIG.ownerEmail) +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+}
+
+function submit(){
+  const required = ["f-name","f-address","f-town","f-phone"];
+  const ok = required.every(id => $(id).value.trim().length > 0);
+  if(!selected || !ok){ $("formError").style.display = "block"; return; }
+  $("formError").style.display = "none";
+
+  buildEmail();
+  window.location.href = lastMailto;              // open the email app
+
+  $("confEmail").textContent = CONFIG.ownerEmail;
+  $("confDetails").textContent = lastDetails;
+  $("confirmSection").style.display = "block";
+  $("confirmSection").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function downloadICS(){
+  const dt = selected.iso.replace(/-/g,"");
+  const st = CONFIG.slot.startTime.replace(":","") + "00";
+  const et = CONFIG.slot.endTime.replace(":","") + "00";
+  const ics = [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//50YardChallenge//EN","BEGIN:VEVENT",
+    "UID:" + Date.now() + "@oliver50yards",
+    "DTSTART:" + dt + "T" + st,
+    "DTEND:" + dt + "T" + et,
+    "SUMMARY:Oliver mows the lawn (50 Yard Challenge)",
+    "DESCRIPTION:Free lawn mowing by Oliver.",
+    "END:VEVENT","END:VCALENDAR"
+  ].join("\r\n");
+  const blob = new Blob([ics], {type:"text/calendar"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "oliver-mowing.ics";
+  a.click();
+}
+
+async function copyDetails(){
+  try{ await navigator.clipboard.writeText("To: "+CONFIG.ownerEmail+"\n\n"+lastDetails);
+    $("copyBtn").textContent = "✓ Copied!";
+    setTimeout(()=> $("copyBtn").textContent = "📋 Copy details instead", 2000);
+  }catch(e){ alert("Copy these details and email them to "+CONFIG.ownerEmail+":\n\n"+lastDetails); }
+}
+
+function startOver(){
+  selected = null;
+  ["f-name","f-address","f-town","f-phone","f-notes"].forEach(id=>$(id).value="");
+  $("f-category").value="";
+  $("bookingSection").style.display="none";
+  $("confirmSection").style.display="none";
+  document.querySelectorAll(".slot").forEach(x=>x.classList.remove("selected"));
+  $("slotsCard").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* wire it up */
+renderSlots();
+$("submitBtn").addEventListener("click", submit);
+$("reopenBtn").addEventListener("click", ()=> window.location.href = lastMailto);
+$("copyBtn").addEventListener("click", copyDetails);
+$("icsBtn").addEventListener("click", downloadICS);
+$("startOverBtn").addEventListener("click", startOver);
+</script>
+</body>
+</html>
